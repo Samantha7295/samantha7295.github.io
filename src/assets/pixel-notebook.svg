@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="56" viewBox="0 0 40 56" shape-rendering="crispEdges">
+  <!-- Original inventory-style pond journal, drawn on a single pixel grid. -->
+  <path fill="#342b28" d="M5 0h31v2h2v49h-2v3H4v-2H1V5h2V2h2z"/>
+  <path fill="#70412d" d="M4 4h5v44H4zM5 49h31v3H5z"/>
+  <path fill="#aa6338" d="M4 5h2v40H4z"/>
+  <path fill="#dfac68" d="M8 44h27v6H8z"/>
+  <path fill="#fff0c4" d="M9 44h25v2H9zm0 4h25v1H9z"/>
+  <path fill="#9c703f" d="M9 46h25v1H9z"/>
+  <path fill="#405945" d="M8 2h27v41H8z"/>
+  <path fill="#c38a48" d="M8 2h27v2H8zM8 4h2v37H8zm2 37h25v2H10zm23-37h2v37h-2z"/>
+  <path fill="#ffe09a" d="M10 4h23v2H10zm0 2h1v33h-1z"/>
+  <path fill="#829264" d="M12 7h19v31H12z"/>
+  <path fill="#60794f" d="M13 8h18v30H13z"/>
+  <path fill="#405945" d="M13 21h18v17H13z"/>
+  <path fill="#d4ac64" d="M15 19h14v1H15z"/>
+  <!-- A little gilded lotus on the cover. -->
+  <path fill="#30473c" d="M15 15h14v2H15z"/>
+  <path fill="#bd7b79" d="M20 7h3v3h3V9h2v5h-2v2h-8v-2h-2V9h2v1h2z"/>
+  <path fill="#f4c2b6" d="M21 8h1v4h2v-1h2v3h-2v1h-4v-1h-2v-3h2v1h1z"/>
+  <path fill="#ffe09a" d="M21 12h2v2h-2zM14 6h2v1h-2zm14 30h2v1h-2z"/>
+  <path fill="#3c3128" d="M6 12h2v2H6zm0 23h2v2H6z"/>
+</svg>

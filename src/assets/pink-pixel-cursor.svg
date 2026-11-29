@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- Two-pixel steps keep the silhouette sharp at native cursor size. -->
+  <path fill="#80505d" d="M2 2h4v2h2v2h2v2h2v2h2v2h2v2h2v2h2v4h-8v2h-2v2H8v2H6v2H2z"/>
+  <path fill="#f1c6ce" d="M4 6h2v2h2v2h2v2h2v2h2v2h2v2h-6v2H8v2H6v2H4z"/>
+  <path fill="#fff0e5" d="M4 6h2v2H4zm0 2h2v10H4z"/>
+  <path fill="#cb8292" d="M10 18h4v4h2v4h-4v-4h-2z"/>
+  <path fill="#80505d" d="M12 26h4v2h-4zm4-4h2v4h-2z"/>
+  <path fill="#e5a1aa" d="M24 4h2v2h2v2h-2v2h-2V8h-2V6h2z"/>
+  <path fill="#fff0e5" d="M24 6h2v2h-2z"/>
+</svg>

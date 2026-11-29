@@ -1,0 +1,40 @@
+/* Original painted scenery, generated from the reference's mood and palette. */
+body {
+  background: #6396af url('../assets/pond-water.png') center / cover fixed no-repeat;
+  isolation: isolate;
+}
+
+.introduction {
+  color: #092b3c;
+  text-shadow: 0 1px 10px rgb(205 233 240 / 25%);
+}
+
+.interactive-pond {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+}
+.interactive-pond.is-ready { opacity: 1; }
+
+.floating-plants {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+::selection { color: #153747; background: #f5d984; }
+
+@media (max-width: 600px) {
+  body {
+    background-position: center;
+    background-attachment: scroll;
+    min-height: 100svh;
+  }
+}

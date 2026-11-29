@@ -1,0 +1,29 @@
+.dock-entry {
+  position: fixed; right: 0; top: 0;
+  width: clamp(260px, 31vw, 430px); aspect-ratio: 3 / 2;
+  z-index: 3; pointer-events: none;
+}
+.dock-art { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(-5px 12px 10px rgb(13 46 58 / 25%)); }
+.notebook-cover {
+  position: absolute; left: 54%; top: 46%; width: 36%; aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%) rotate(8deg);
+  pointer-events: auto; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: center; gap: .7rem;
+  padding: .8rem .6rem .8rem 1rem;
+  color: #f1dda3;
+  background: repeating-linear-gradient(0deg, rgb(237 228 178 / 8%) 0 1px, transparent 1px 3px), linear-gradient(100deg, #434f32, #6e7950 12%, #6d774e);
+  border: 1px solid #3b4b2b; border-radius: 3px 7px 7px 3px;
+  box-shadow: 2px 3px 0 #e6d5ae, 3px 5px 0 #c0a77d, 4px 7px 0 #4a5634, 3px 12px 14px rgb(38 38 20 / 28%), inset 0 0 0 5px rgb(214 202 137 / 15%);
+  transition: transform .3s, box-shadow .3s;
+}
+.notebook-cover::before { content: ''; position: absolute; left: .4rem; top: 0; bottom: 0; border-left: 1px solid rgb(39 53 26 / 50%); }
+.cover-title { font: italic clamp(1rem, 1.6vw, 1.45rem)/1.15 Georgia, serif; text-shadow: 0 1px #34422a; }
+.cover-contents { font: .75rem/1.5 Georgia, serif; color: #e6d9b0; }
+.cover-contents span { display: block; white-space: nowrap; }
+.cover-bookmarks { position: absolute; display: flex; gap: 4px; right: 8px; top: -7px; }
+.cover-bookmarks i { display: block; width: 14px; height: 10px; background: #ead8ab; border: 1px solid #bba174; border-radius: 3px 3px 0 0; }
+.cover-bookmarks i:first-child { background: #e6b49c; }
+.notebook-cover:hover { transform: translate(-50%, -53%) rotate(6deg); box-shadow: 2px 3px #e6d5ae, 3px 5px #c0a77d, 4px 7px #4a5634, 3px 15px 18px rgb(38 38 20 / 32%); }
+.notebook-cover:focus-visible { outline: 2px solid #fff0bb; outline-offset: 6px; }
+@media (max-width: 600px) { .dock-entry { width: 260px; } .notebook-cover { width: 40%; } }
+@media (prefers-reduced-motion: reduce) { .notebook-cover { transition: none; } }

@@ -1,0 +1,13 @@
+:root {
+  font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #111111;
+  background: #5486a7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+::selection { background: #dedede; }
