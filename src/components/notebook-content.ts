@@ -44,7 +44,7 @@ export function createNotebookContent(tab: NotebookTab): HTMLElement {
       document.createTextNode(', and minecraft. let me know if you have any reccomendations!'));
     const reading = element('p', '', 'hobby-intro');
     reading.append(pixelArt('books'), document.createTextNode('i also love reading.'));
-    const fact = element('p', 'fun fact: i read approximately 21 million words on my phone in 2025.', 'reading-fact');
+    const fact = element('p', 'fun fact: i read approximately 21 million words in 2025.', 'reading-fact');
     hobbies.append(club, games, reading, fact, createBookshelf());
     return hobbies;
   }
