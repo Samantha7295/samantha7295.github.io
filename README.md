@@ -54,6 +54,36 @@ vite.config.ts            Static build configuration
 
 Relative asset paths support both repository sites and username.github.io sites. No ChatGPT hosting is used.
 
+## Security maintenance
+
+Production builds add a Content Security Policy through `build/security.ts`. Scripts,
+styles, fonts and network connections are limited to this site's origin; inline
+scripts, `eval`, embedded frames, plugins and form submissions are blocked. Images
+also allow data URLs for the canvas-generated flowers. Referrer information is
+not sent when following external links. The development server omits the production
+policy so Vite can inject styles and connect its local hot-reload socket.
+
+Run `npm audit`, `npm run build`, and `npm run check:security` before publishing.
+CI checks pull requests, main-branch pushes and a weekly schedule; moderate or
+higher npm advisories fail the check. Dependabot checks npm packages and GitHub
+Actions weekly and opens update pull requests for review. Updates are not
+automatically merged. Deployment only runs for main-branch pushes or manual runs,
+after the read-only build job passes. Actions are pinned to immutable commits;
+only the deployment job receives Pages publishing permissions. Installation
+uses `npm ci --ignore-scripts` to prevent dependency lifecycle scripts from running.
+
+Keep credentials out of this repository and browser code, including `VITE_*`
+environment variables (which become public in a client build). `.gitignore`
+excludes local environment files, but cannot remove secrets already committed;
+rotate any exposed credential. GitHub secret scanning and push protection are
+enabled on the portfolio repository, along with Dependabot security updates.
+
+GitHub Pages controls response headers. This project's HTML policy cannot enforce
+header-only protections such as CSP `frame-ancestors`; it does not claim to prevent
+framing or replace dependency maintenance. These measures reduce risk rather than
+guarantee the absence of vulnerabilities. Security alerts in another repository
+must be resolved in that repository.
+
 ## About Swift and a backend
 
 GitHub Pages serves static HTML, CSS, and JavaScript; it does not execute a Swift backend. This version needs no backend, and all interaction runs locally in the browser. If Swift server functionality is desired later, it will need a separate hosting service. Swift and SwiftUI are generally used for native Apple apps rather than this browser interface.

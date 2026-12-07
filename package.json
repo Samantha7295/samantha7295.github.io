@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "check": "tsc --noEmit",
+    "check:security": "node --test tests/security.test.mjs",
     "build": "npm run check && vite build",
     "preview": "vite preview --host 127.0.0.1"
   },
