@@ -1,4 +1,7 @@
 /* Paper depth and a full-height cloth binding, kept separate from page content. */
+.experience-dates { word-spacing: -.16em; }
+.experience-list li { padding-block: .95rem; }
+[data-theme='pixel'] .experience-list li { padding-block: .9rem; }
 .notebook-cursor-dust {
   position: fixed; inset: 0; width: 100vw; height: 100vh;
   z-index: 20; pointer-events: none;
@@ -112,6 +115,8 @@
 .notebook-page-base { left: 0; z-index: 1000; }
 .notebook-binding-occluder { position: absolute; z-index: 1000; pointer-events: none; }
 .notebook-tabs, .notebook-close { z-index: 30; }
+.is-page-turning > .notebook-tabs { opacity: 0; }
+.notebook-turn-bookmarks { pointer-events: none; }
 .notebook-turn-shadow { z-index: 1001; }
 .is-page-turning > header,
 .is-page-turning > .notebook-close,

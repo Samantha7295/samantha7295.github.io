@@ -1,6 +1,7 @@
 import { companyLogo, pixelArt } from './pixel-art';
 import { createBookshelf } from './bookshelf';
-import { contactLinks, experiences, type NotebookTab } from '../data/profile';
+import { experiences, type NotebookTab } from '../data/profile';
+import { createContactScrapbook } from './contact-scrapbook';
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text: string, className?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -20,7 +21,10 @@ export function createNotebookContent(tab: NotebookTab): HTMLElement {
       const company = element('h3', '', 'company-name');
       company.append(companyLogo(experience.company), document.createTextNode(experience.company));
       top.append(company, element('span', experience.dates, 'experience-dates'));
-      item.append(top, element('p', experience.title));
+      const role = element('p', experience.title);
+      if (experience.specialization) role.append(document.createTextNode(' · '),
+        element('span', experience.specialization, 'experience-specialization'));
+      item.append(top, role);
       list.append(item);
     }
     return list;
@@ -48,15 +52,5 @@ export function createNotebookContent(tab: NotebookTab): HTMLElement {
     hobbies.append(club, games, reading, fact, createBookshelf());
     return hobbies;
   }
-  const list = document.createElement('ul');
-  list.className = 'contact-list';
-  for (const contact of contactLinks) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = contact.href;
-    if (contact.href.startsWith('https:')) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
-    link.append(element('span', contact.label, 'contact-label'), element('span', contact.value, 'contact-value'));
-    item.append(link); list.append(item);
-  }
-  return list;
+  return createContactScrapbook();
 }

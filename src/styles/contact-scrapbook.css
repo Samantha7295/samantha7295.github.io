@@ -1,0 +1,77 @@
+.contact-scrapbook { padding: .1rem .6rem .2rem; }
+.contact-scrapbook-intro { margin: 0 0 1.3rem; color: #8a6b4e; font-size: 1.12rem; }
+.contact-scraps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+.contact-scrap a {
+  position: relative; display: grid; grid-template-columns: 100px minmax(40px, 1fr) minmax(0, max-content);
+  align-items: center; gap: .4rem; min-height: 106px;
+  color: #543c2d; text-decoration: none; border: 0;
+}
+.contact-cutout { display: block; transform: rotate(-6deg); transition: transform .2s ease; }
+.contact-sticker { display: block; width: 100%; height: 96px; filter: drop-shadow(2px 3px 0 rgb(118 85 54 / 18%)); }
+.contact-doodle { display: block; width: 100%; height: 40px; min-width: 0; overflow: visible; color: #9b6172; transform: rotate(-4deg); }
+.contact-note { position: relative; isolation: isolate; display: grid; justify-items: center; align-content: center; justify-self: end; width: max-content; max-width: 100%; text-align: center; gap: .3rem; min-height: 88px; padding: .7rem 1.2rem .8rem; transform: rotate(1deg); }
+.contact-note::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: #f7ddd5;
+  clip-path: polygon(2% 0, 98% 0, 100% 9%, 100% 91%, 98% 100%, 2% 100%, 0 91%, 0 9%);
+}
+.contact-scrap-email .contact-note { transform: rotate(-3deg); }
+.contact-accent { position: absolute; width: 34px; height: 34px; right: -5px; top: -17px; transform: rotate(12deg); filter: drop-shadow(1px 2px 0 rgb(118 85 54 / 16%)); pointer-events: none; }
+.contact-note-label { font-size: 1rem; color: #956477; }
+.contact-note-value { font-size: 1.55rem; line-height: 1.05; overflow-wrap: anywhere; }
+.contact-note-caption { font-size: 1rem; color: #8b6e58; }
+.contact-scrap-linkedin a { grid-template-columns: minmax(0, max-content) minmax(40px, 1fr) 100px; }
+.contact-scrap-linkedin .contact-cutout { grid-column: 3; grid-row: 1; transform: rotate(7deg); }
+.contact-scrap-linkedin .contact-doodle { grid-column: 2; grid-row: 1; transform: scaleX(-1) rotate(-4deg); color: #7e83ae; }
+.contact-scrap-linkedin .contact-note { grid-column: 1; grid-row: 1; justify-self: start; transform: rotate(-2deg); }
+.contact-scrap-linkedin .contact-note::before { background: #e2e0f1; }
+.contact-scrap-linkedin .contact-accent { top: auto; bottom: -12px; right: auto; left: -23px; width: 28px; height: 28px; transform: rotate(-12deg); }
+.contact-scrap-linkedin .contact-note-label { color: #737b9e; }
+.contact-scrap-github .contact-cutout { transform: rotate(-3deg); }
+.contact-scrap-github .contact-doodle { color: #789b8c; transform: rotate(5deg); }
+.contact-scrap-github .contact-note { transform: rotate(1.5deg); }
+.contact-scrap-github .contact-note::before { background: #d9e8d5; }
+.contact-scrap-github .contact-accent { transform: rotate(-9deg); }
+.contact-scrap-github .contact-note-label { color: #60806d; }
+.contact-scrap a:hover .contact-cutout { transform: translateY(-4px) rotate(0); }
+.contact-scrap a:hover .contact-note-value { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.contact-scrap a:focus-visible { outline-offset: 6px; }
+.notebook-sheet header[data-page='contact'] { position: relative; }
+.contact-page-decor { pointer-events: none; }
+.contact-loose-sticker { width: 82px; height: 60px; filter: drop-shadow(2px 2px 0 rgb(118 85 54 / 16%)); }
+.contact-page-decor-heading { position: absolute; right: 2rem; top: -2px; width: 112px; height: 58px; }
+.contact-page-decor-heading .contact-loose-sticker { position: absolute; width: 70px; height: 50px; }
+.contact-page-decor-heading .contact-loose-plane { left: 0; top: -3px; transform: rotate(-15deg); }
+.contact-page-decor-heading .contact-loose-chat { right: 0; bottom: -3px; transform: rotate(10deg); }
+.contact-page-decor-bottom { position: relative; display: block; height: 64px; margin: .6rem .4rem 0; }
+.contact-page-decor-bottom .contact-loose-sticker { position: absolute; }
+.contact-page-decor-bottom .contact-loose-laptop { width: 100px; height: 66px; left: 8%; top: -9px; transform: rotate(-7deg); }
+.contact-page-decor-bottom .contact-loose-star { width: 30px; height: 30px; left: calc(8% + 82px); top: -13px; transform: rotate(10deg); }
+.contact-page-decor-bottom .contact-loose-chart { width: 80px; height: 52px; right: 12%; top: 12px; transform: rotate(6deg); }
+@media (max-width: 600px) {
+  .contact-scrapbook { padding-inline: .45rem; }
+  .contact-scrapbook-intro { margin-bottom: 1rem; }
+  .contact-scraps { gap: 1.2rem; }
+  .contact-scrap a { grid-template-columns: 68px minmax(24px, 1fr) minmax(0, max-content); gap: .2rem; min-height: 105px; }
+  .contact-sticker { height: 76px; }
+  .contact-doodle { height: 36px; }
+  .contact-note { padding: .7rem .65rem; gap: .2rem; }
+  .contact-accent { width: 27px; height: 27px; right: -2px; top: -14px; }
+  .contact-scrap-linkedin .contact-accent { width: 24px; height: 24px; left: -17px; }
+  .contact-note-value { font-size: 1.25rem; }
+  .contact-note-label, .contact-note-caption { font-size: .95rem; }
+  .contact-scrap-linkedin a { grid-template-columns: minmax(0, max-content) minmax(24px, 1fr) 68px; }
+  .contact-scrap-github a { margin-right: 0; }
+  .contact-page-decor-heading { width: 72px; height: 44px; right: 2rem; top: 4px; }
+  .contact-page-decor-heading .contact-loose-sticker { width: 48px; height: 35px; }
+  .contact-page-decor-bottom { margin-top: .6rem; height: 76px; }
+  .contact-page-decor-bottom .contact-loose-laptop { width: 84px; height: 56px; left: 3%; top: -2px; }
+  .contact-page-decor-bottom .contact-loose-star { width: 24px; height: 24px; left: calc(3% + 70px); top: -8px; }
+  .contact-page-decor-bottom .contact-loose-chart { width: 70px; height: 50px; right: 4%; top: 18px; }
+}
+@media (max-width: 360px) {
+  .contact-page-decor-heading { right: 1rem; width: 56px; }
+  .contact-page-decor-heading .contact-loose-sticker { width: 40px; height: 31px; }
+  .notebook-sheet header[data-page='contact'] h2 { font-size: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .contact-cutout { transition: none; } }

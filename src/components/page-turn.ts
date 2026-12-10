@@ -28,6 +28,23 @@ function copyArtwork(source: HTMLElement): HTMLElement {
   return clone;
 }
 
+/** Bookmarks stay on the cover plane; lifted paper can occlude them naturally. */
+function captureBookmarks(sheet: HTMLElement): HTMLElement | undefined {
+  const tabs = sheet.querySelector<HTMLElement>(':scope > .notebook-tabs');
+  if (!tabs) return;
+  const sheetRect = sheet.getBoundingClientRect();
+  const rect = tabs.getBoundingClientRect();
+  const clone = copyArtwork(tabs);
+  clone.classList.add('notebook-turn-bookmarks');
+  clone.style.inset = 'auto';
+  clone.style.left = `${rect.left - sheetRect.left - sheet.clientLeft}px`;
+  clone.style.top = `${rect.top - sheetRect.top - sheet.clientTop}px`;
+  clone.style.width = `${rect.width}px`;
+  clone.style.height = `${rect.height}px`;
+  clone.style.zIndex = '1000';
+  return clone;
+}
+
 export function captureNotebookPage(sheet: HTMLElement, elements: HTMLElement[]): HTMLElement {
   const page = document.createElement('div');
   page.className = 'notebook-page-snapshot';
@@ -64,6 +81,8 @@ export function turnNotebookPage(sheet: HTMLElement, page: HTMLElement, beneath:
   stage.append(beneath);
   const binding = captureBinding(sheet);
   stage.append(binding.element);
+  const bookmarks = captureBookmarks(sheet);
+  if (bookmarks) stage.append(bookmarks);
   const shadow = document.createElement('div');
   shadow.className = 'notebook-turn-shadow';
   stage.append(shadow);

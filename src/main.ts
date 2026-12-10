@@ -10,6 +10,7 @@ import './styles/notebook.css';
 import './styles/dock.css';
 import './styles/pixel-theme.css';
 import './styles/notebook-details.css';
+import './styles/contact-scrapbook.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('Missing application root');

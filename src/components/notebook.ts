@@ -4,6 +4,9 @@ import { createDockEntry } from './dock-entry';
 import { createNotebookFlourish } from './notebook-flourish';
 import { createNotebookFlowers, createNotebookBorderFlowers } from './notebook-flowers';
 import { captureNotebookPage, turnNotebookPage } from './page-turn';
+import { fitExperienceSpecialization } from './fit-experience';
+import { createContactPageDecor } from './contact-page-decor';
+import { fitContactArrows } from './contact-arrow';
 
 /** The dock notebook opens to three accessible, keyboard-navigable bookmarks. */
 export function createNotebook() {
@@ -58,12 +61,20 @@ export function createNotebook() {
     const selected = notebookTabs.find(tab => tab.id === id)!;
     currentTab = id;
     title.textContent = selected.label;
+    header.dataset.page = id;
+    header.querySelector('.contact-page-decor')?.remove();
+    if (id === 'contact') header.append(createContactPageDecor('heading'));
     const variant = notebookTabs.findIndex(tab => tab.id === id);
     flowers.replaceChildren(...createNotebookFlowers(variant));
     flowers.dataset.page = id;
     sheet.querySelector('.notebook-border-flowers')?.remove();
     sheet.append(createNotebookBorderFlowers(variant));
     content.replaceChildren(createNotebookContent(id));
+    fitExperienceSpecialization(content);
+    fitContactArrows(content);
+    void document.fonts.ready.then(() => {
+      if (currentTab === id) { fitExperienceSpecialization(content); fitContactArrows(content); }
+    });
     content.scrollTop = 0;
     content.setAttribute('aria-labelledby', `notebook-tab-${id}`);
     for (const [key, button] of tabButtons) {
@@ -86,6 +97,8 @@ export function createNotebook() {
     if (dialog.open) return;
     const origin = entry.button.getBoundingClientRect();
     dialog.showModal();
+    fitExperienceSpecialization(content);
+    fitContactArrows(content);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const target = dialog.getBoundingClientRect();
       const x = origin.x + origin.width / 2 - target.x - target.width / 2;
@@ -123,6 +136,8 @@ export function createNotebook() {
   const resizeObserver = new ResizeObserver(() => {
     // Keep captured page dimensions exact if the viewport changes mid-turn.
     if (cancelTurn) clearPageTurn();
+    fitExperienceSpecialization(content);
+    fitContactArrows(content);
   });
   resizeObserver.observe(sheet);
   dialog.addEventListener('pointermove', event => {
