@@ -88,29 +88,6 @@
   pointer-events: none;
 }
 .notebook-content { position: relative; }
-.notebook-turn-stage {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  overflow: hidden;
-  perspective: 1800px;
-  pointer-events: none;
-}
-.notebook-turning-page {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding: inherit;
-  border-radius: inherit;
-  background: #fff1cf;
-  box-shadow: 8px 2px 18px rgb(53 47 43 / 18%);
-  backface-visibility: hidden;
-  pointer-events: none;
-}
-[data-theme='pixel'] .notebook-turning-page {
-  background: #fff0c4;
-  box-shadow: 3px 0 #e2b878, 6px 3px rgb(53 47 43 / 20%);
-}
 .notebook-close, .notebook-tabs { z-index: 3; }
 @media (max-width: 600px) { .notebook-dialog::before { left: -.55rem; } .notebook-sheet::before { left: -.45rem; width: .45rem; } }
 
@@ -123,11 +100,6 @@
 }
 .notebook-content { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #bca878 transparent; }
 .notebook-sheet > .notebook-flourish { align-self: end; }
-.notebook-turning-page {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  box-shadow: 3px 0 8px rgb(53 47 43 / 10%);
-}
 @media (prefers-reduced-motion: reduce) {
   [data-theme='pixel'] .notebook-cover { transition: none; }
 }

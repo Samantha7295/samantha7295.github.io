@@ -3,6 +3,7 @@ import { extractFlowerSprites } from '../effects/flower-sprites';
 import { pixelArtwork, pixelMode } from '../theme/pixel-theme';
 
 let blooms: Promise<string[]> | undefined;
+let readyBlooms: string[] | undefined;
 
 /** Use the pond's actual full-bloom lotus artwork, with its layered petals and shadows. */
 function loadBlooms(): Promise<string[]> {
@@ -10,7 +11,8 @@ function loadBlooms(): Promise<string[]> {
     const image = new Image();
     image.onload = () => {
       const sprites = extractFlowerSprites(image, 3, 4).slice(6, 9);
-      resolve(sprites.map(sprite => (pixelMode ? pixelArtwork(sprite, 40, 'plant') : sprite).toDataURL()));
+      readyBlooms = sprites.map(sprite => (pixelMode ? pixelArtwork(sprite, 40, 'plant') : sprite).toDataURL());
+      resolve(readyBlooms);
     };
     image.onerror = () => resolve([]);
     image.src = flowerUrl;
@@ -24,7 +26,8 @@ export function createNotebookFlowers(variant: number): HTMLImageElement[] {
     flower.className = 'notebook-lotus';
     flower.alt = '';
     flower.setAttribute('aria-hidden', 'true');
-    void loadBlooms().then(sources => {
+    if (readyBlooms) flower.src = readyBlooms[(variant + offset) % 3];
+    else void loadBlooms().then(sources => {
       const source = sources[(variant + offset) % 3];
       if (source) flower.src = source;
     });

@@ -3,6 +3,7 @@ import { createNotebookContent } from './notebook-content';
 import { createDockEntry } from './dock-entry';
 import { createNotebookFlourish } from './notebook-flourish';
 import { createNotebookFlowers, createNotebookBorderFlowers } from './notebook-flowers';
+import { captureNotebookPage, turnNotebookPage } from './page-turn';
 
 /** The dock notebook opens to three accessible, keyboard-navigable bookmarks. */
 export function createNotebook() {
@@ -34,56 +35,26 @@ export function createNotebook() {
   footer.append(flowers, createNotebookFlourish());
   const tabButtons = new Map<NotebookTab, HTMLButtonElement>();
   let currentTab: NotebookTab | undefined;
-  let pageTurn: Animation | undefined;
-  let turningPage: HTMLElement | undefined;
-  let turnStage: HTMLElement | undefined;
+  let cancelTurn: (() => void) | undefined;
+  let queuedTab: NotebookTab | undefined;
 
   function clearPageTurn(): void {
-    pageTurn?.cancel();
-    pageTurn = undefined;
-    turnStage?.remove();
-    turnStage = undefined;
-    turningPage = undefined;
+    cancelTurn?.();
+    cancelTurn = undefined;
+    queuedTab = undefined;
   }
 
   function snapshotPage(): HTMLElement {
-    const page = document.createElement('div');
-    page.className = 'notebook-turning-page';
-    page.setAttribute('aria-hidden', 'true');
-    page.inert = true;
-    for (const element of [header, content, footer, sheet.querySelector('.notebook-border-flowers')]) {
-      if (!element) continue;
-      const clone = element.cloneNode(true) as HTMLElement;
-      if (element instanceof HTMLCanvasElement && clone instanceof HTMLCanvasElement) {
-        clone.getContext('2d')?.drawImage(element, 0, 0);
-      }
-      const sourceCanvases = element.querySelectorAll('canvas');
-      clone.querySelectorAll('canvas').forEach((canvas, index) => {
-        canvas.getContext('2d')?.drawImage(sourceCanvases[index], 0, 0);
-      });
-      clone.removeAttribute('id');
-      clone.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
-      page.append(clone);
-    }
-    return page;
+    const border = sheet.querySelector<HTMLElement>('.notebook-border-flowers');
+    return captureNotebookPage(sheet, [close, header, content, footer, ...(border ? [border] : [])]);
   }
 
   function select(id: NotebookTab): void {
+    if (cancelTurn) { queuedTab = id; return; }
     if (currentTab === id) return;
-    clearPageTurn();
     const backward = notebookTabs.findIndex(tab => tab.id === id) < notebookTabs.findIndex(tab => tab.id === currentTab);
     const animate = currentTab !== undefined && dialog.open && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (animate) {
-      turnStage = document.createElement('div');
-      turnStage.className = 'notebook-turn-stage';
-      turnStage.setAttribute('aria-hidden', 'true');
-      turnStage.inert = true;
-      // Match the actual page padding even when responsive styles change it.
-      turnStage.style.padding = getComputedStyle(sheet).padding;
-      turningPage = snapshotPage();
-      turnStage.append(turningPage);
-      sheet.append(turnStage);
-    }
+    const outgoing = animate ? snapshotPage() : undefined;
     const selected = notebookTabs.find(tab => tab.id === id)!;
     currentTab = id;
     title.textContent = selected.label;
@@ -93,25 +64,22 @@ export function createNotebook() {
     sheet.querySelector('.notebook-border-flowers')?.remove();
     sheet.append(createNotebookBorderFlowers(variant));
     content.replaceChildren(createNotebookContent(id));
-    if (turningPage && turnStage) {
-      if (backward) {
-        // Keep the outgoing page beneath the previous page as it folds back down.
-        turningPage = snapshotPage();
-        turnStage.append(turningPage);
-      }
-      turningPage.style.transformOrigin = 'left center';
-      const frames = [
-        { transform: 'rotateY(0deg)', filter: 'brightness(1)' },
-        { transform: 'rotateY(-45deg)', filter: 'brightness(.96)', offset: .55 },
-        { transform: 'rotateY(-95deg)', filter: 'brightness(.88)' },
-      ];
-      pageTurn = turningPage.animate(backward ? frames.reverse().map(({ offset: _offset, ...frame }) => frame) : frames, { duration: 850, easing: 'cubic-bezier(.35,0,.25,1)', fill: 'forwards' });
-      pageTurn.onfinish = clearPageTurn;
-    }
+    content.scrollTop = 0;
     content.setAttribute('aria-labelledby', `notebook-tab-${id}`);
     for (const [key, button] of tabButtons) {
       button.setAttribute('aria-selected', String(key === id));
       button.tabIndex = key === id ? 0 : -1;
+    }
+    if (outgoing) {
+      const incoming = snapshotPage();
+      const stop = turnNotebookPage(sheet, backward ? incoming : outgoing,
+        backward ? outgoing : incoming, backward, () => {
+          cancelTurn = undefined;
+          const next = queuedTab;
+          queuedTab = undefined;
+          if (next) select(next);
+        });
+      cancelTurn = stop;
     }
   }
   const entry = createDockEntry(() => {
@@ -124,8 +92,8 @@ export function createNotebook() {
       const y = origin.y + origin.height / 2 - target.y - target.height / 2;
       opening?.cancel();
       opening = dialog.animate([
-        { transform: `translate(${x}px, ${y}px) scale(.22) rotate(8deg)`, opacity: .1 },
-        { transform: 'translate(0, 0) scale(1) rotate(0)', opacity: 1 },
+        { transform: `translate(${x}px, ${y}px) scale(.22) rotate(8deg)` },
+        { transform: 'translate(0, 0) scale(1) rotate(0)' },
       ], { duration: 650, easing: 'cubic-bezier(.2,.75,.2,1)' });
     }
   });
@@ -152,6 +120,11 @@ export function createNotebook() {
   }
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', clearPageTurn);
+  const resizeObserver = new ResizeObserver(() => {
+    // Keep captured page dimensions exact if the viewport changes mid-turn.
+    if (cancelTurn) clearPageTurn();
+  });
+  resizeObserver.observe(sheet);
   dialog.addEventListener('pointermove', event => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = dialog.getBoundingClientRect();
@@ -168,6 +141,7 @@ export function createNotebook() {
 
   return { navigation: entry.element, dialog, destroy() {
     opening?.cancel();
+    resizeObserver.disconnect();
     clearPageTurn();
     dialog.close(); dialog.remove(); entry.element.remove();
   } };

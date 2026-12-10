@@ -98,6 +98,19 @@ The clean water plate remains the CSS fallback if WebGL is unavailable, with the
 
 ## Dock notebook navigation
 
+Page turns use `components/page-turn.ts` and the arc-length paper path in
+`components/page-curve.ts`. A solid incoming page sits beneath depth-sorted opaque
+strips of the turning page. The strips carry the actual text, scroll position,
+images and canvas artwork. The curl travels from the free edge toward the binding,
+then wraps behind the book, where the incoming paper occludes it. No separate
+left page remains on screen. The underlying live content is hidden during the
+turn, avoiding duplicate text; neither the opening nor the page turn fades.
+Earlier bookmarks reverse the same path. Rapid tab changes queue the latest
+choice; resizing or closing cancels the temporary mesh. Reduced-motion preferences
+switch pages immediately. This is an arc-length curve approximation rather than
+a full material physics solver. Run `npm run check:page-curve` to check the
+attachment, continuity, bounds, and final position behind the book.
+
 The notebook on the painted dock is the only navigation entry point. Its cover reads “sam’s notebook” and lists experience, hobbies and contact. Clicking opens cream paper pages with an olive cloth spine and three paper bookmarks. The journal uses native modal focus handling, Escape to close, keyboard arrows between bookmarks, and a fixed page frame across sections. The reading area scrolls inside the page on smaller screens; a koi illustration stays anchored in the lower margin. Gentle page turns respect reduced-motion preferences. The selected section is remembered while the notebook remains mounted. The lily pads have no labels or click targets; their artwork, motion and water interaction remain independent of navigation.
 
 Profile content is in `src/data/profile.ts`; bookshelf titles and authors are in `src/data/books.ts`. Each book can include an optional personal note. The hobby page links to 24 and Wordle, and selecting a book spine shows its full title and author. Pixel company marks are small stylized interpretations, rather than official logo files. The pixel porch uses `src/components/pixel-porch.ts` for a broad plank surface; the painted-mode transparent dock is `src/assets/notebook-dock.png`; its exact prompt is alongside it in `notebook-dock-prompt.txt`. The book and lettering are HTML/CSS, keeping the controls and content sharp and accessible. All assets work with static GitHub Pages hosting.

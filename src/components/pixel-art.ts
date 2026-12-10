@@ -22,9 +22,9 @@ export function companyLogo(company: string): HTMLElement {
   let art = '';
   if (company === 'TD Securities') art = '<path fill="#258342" d="M1 1h30v30H1z"/><path fill="#fff" d="M5 9h12v3h-4v12h-4V12H5zm12 0h7v3h3v9h-3v3h-7V12h4v9h3v-9h-7z"/>';
   else if (company === 'Citadel') art = `
-    <g fill="#173b63">
-      <path d="M2 4h6v5h5V4h6v5h5V4h6v10H2z"/>
-      <path d="M2 17h28v4H2zm0 7h28v4H2z"/>
+    <g fill="#0c2e69" transform="translate(0 3)">
+      <path d="M1 6h6v4H1zm12 0h6v4h-6zm12 0h6v4h-6z"/>
+      <path d="M1 11h14.5v4.5H1zm15.5 0H31v4.5H16.5zM1 16.5h30V21H1z"/>
     </g>`;
   else if (company === 'CIBC Capital Markets') art = '<path fill="#a52245" d="M1 1h30v30H1z"/><path fill="#f4c76b" d="M14 6h5l10 10-10 10h-5l10-10z"/><path fill="#fff0c4" d="M13 6h5L8 16l10 10h-5L3 16z"/>';
   else if (company === 'Scotiabank') art = `

@@ -9,6 +9,7 @@ import './styles/pond.css';
 import './styles/notebook.css';
 import './styles/dock.css';
 import './styles/pixel-theme.css';
+import './styles/notebook-details.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('Missing application root');
@@ -17,7 +18,7 @@ const home = createHome();
 const navigation = createNotebook();
 const plants = createFloatingPlants();
 const pond = createInteractivePond(plants.waterBodies);
-const field = createPixelField(home);
+const field = createPixelField(home, navigation.dialog);
 app.append(pond.canvas, plants.canvas, plants.spritesCanvas, field.canvas, home, navigation.navigation, navigation.dialog);
 
 if (import.meta.hot) import.meta.hot.dispose(() => {

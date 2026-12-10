@@ -34,14 +34,16 @@ export function createBookshelf(): HTMLElement {
       spine.append(apostrophe);
     });
     // Fit the full title along the spine after the local pixel font is ready.
-    void document.fonts.ready.then(() => {
+    const fitTitle = (): void => {
       const context = document.createElement('canvas').getContext('2d');
       if (!context) return;
       context.font = '12px "Pond Pixel", monospace';
       const width = context.measureText(spine.textContent ?? '').width;
       const fontSize = Math.min(12, (bookHeight - 26) / Math.max(width, 1) * 12);
       spine.style.fontSize = `${Math.floor(fontSize * 10) / 10}px`;
-    });
+    };
+    if (document.fonts.status === 'loaded') fitTitle();
+    else void document.fonts.ready.then(fitTitle);
     button.append(spine);
     button.addEventListener('click', () => {
       const wasSelected = button.getAttribute('aria-pressed') === 'true';

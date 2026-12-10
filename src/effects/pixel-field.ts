@@ -8,13 +8,20 @@ type Parcel = {
 };
 
 /** Soft cursor-following glow with a fading, two-second dust trail. */
-export function createPixelField(home: HTMLElement): { canvas: HTMLCanvasElement; destroy: () => void } {
+export function createPixelField(home: HTMLElement, notebook: HTMLDialogElement): { canvas: HTMLCanvasElement; destroy: () => void } {
   const canvas = document.createElement('canvas');
   canvas.className = 'pixel-field';
   canvas.setAttribute('aria-hidden', 'true');
   const context = canvas.getContext('2d');
   if (!context) return { canvas, destroy: () => canvas.remove() };
   const ctx = context;
+  // A native modal sits above the document stacking layers. Its dust must live
+  // inside that same top layer; reuse the existing particles rather than emit twice.
+  const notebookDust = document.createElement('canvas');
+  notebookDust.className = 'notebook-cursor-dust';
+  notebookDust.setAttribute('aria-hidden', 'true');
+  const notebookContext = notebookDust.getContext('2d');
+  notebook.append(notebookDust);
   const textRipple = createTextRipple(home);
   const fluidWake = createFluidWake();
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,6 +40,7 @@ export function createPixelField(home: HTMLElement): { canvas: HTMLCanvasElement
     width = window.innerWidth;
     height = window.innerHeight;
     sizeSceneCanvas(canvas, ctx);
+    if (notebookContext) sizeSceneCanvas(notebookDust, notebookContext);
   }
 
   function move(event: PointerEvent): void {
@@ -100,42 +108,44 @@ export function createPixelField(home: HTMLElement): { canvas: HTMLCanvasElement
       if (parcels[i].life <= 0) parcels.splice(i, 1);
     }
     ctx.clearRect(0, 0, width, height);
+    notebookContext?.clearRect(0, 0, width, height);
     const radius = Math.min(width, height) * 0.34;
     fluidWake.draw(time, pointer.x, pointer.y, radius,
       pointer.active && !motion.matches, motion.matches, glow);
+    const dust = notebook.open && notebookContext ? notebookContext : ctx;
     for (const parcel of parcels) {
       const shimmer = 0.7 + Math.sin(time * 0.006 + parcel.phase) * 0.3;
       const opacity = parcel.life * shimmer;
-      ctx.save();
-      ctx.translate(parcel.x, parcel.y);
-      if (!pixelMode) ctx.rotate(parcel.angle);
-      ctx.fillStyle = `rgba(255, 211, 102, ${opacity})`;
-      ctx.shadowColor = `rgba(255, 226, 140, ${opacity * 0.9})`;
-      ctx.shadowBlur = pixelMode ? 0 : 8;
+      dust.save();
+      dust.translate(parcel.x, parcel.y);
+      if (!pixelMode) dust.rotate(parcel.angle);
+      dust.fillStyle = `rgba(255, 211, 102, ${opacity})`;
+      dust.shadowColor = `rgba(255, 226, 140, ${opacity * 0.9})`;
+      dust.shadowBlur = pixelMode ? 0 : 8;
       if (pixelMode) {
         const size = parcel.star ? 9 : 3;
-        ctx.fillStyle = Math.floor(parcel.life * 4) % 2 ? '#ffe494' : '#f3c45d';
-        ctx.fillRect(-size/2, -1.5, size, 3);
-        if (parcel.star) ctx.fillRect(-1.5, -size/2, 3, size);
-        ctx.restore();
+        dust.fillStyle = Math.floor(parcel.life * 4) % 2 ? '#ffe494' : '#f3c45d';
+        dust.fillRect(-size/2, -1.5, size, 3);
+        if (parcel.star) dust.fillRect(-1.5, -size/2, 3, size);
+        dust.restore();
         continue;
       }
-      ctx.beginPath();
+      dust.beginPath();
       if (parcel.star) {
         // Four tapered points make a small, cartoon-like twinkle.
         const size = parcel.size * 2.4;
         for (let i = 0; i < 8; i++) {
           const angle = i * Math.PI / 4;
           const r = i % 2 === 0 ? size : size * 0.23;
-          if (i === 0) ctx.moveTo(Math.cos(angle) * r, Math.sin(angle) * r);
-          else ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+          if (i === 0) dust.moveTo(Math.cos(angle) * r, Math.sin(angle) * r);
+          else dust.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
         }
-        ctx.closePath();
+        dust.closePath();
       } else {
-        ctx.arc(0, 0, parcel.size, 0, Math.PI * 2);
+        dust.arc(0, 0, parcel.size, 0, Math.PI * 2);
       }
-      ctx.fill();
-      ctx.restore();
+      dust.fill();
+      dust.restore();
     }
     const textWaves: TextWave[] = [];
     for (let i = ripples.length - 1; i >= 0; i--) {
@@ -216,6 +226,7 @@ export function createPixelField(home: HTMLElement): { canvas: HTMLCanvasElement
       document.documentElement.removeEventListener('pointerleave', leave);
       document.removeEventListener('visibilitychange', restart);
       motion.removeEventListener('change', restart);
+      notebookDust.remove();
       canvas.remove();
     },
   };

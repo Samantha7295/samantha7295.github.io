@@ -1,0 +1,145 @@
+/* Paper depth and a full-height cloth binding, kept separate from page content. */
+.notebook-cursor-dust {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  z-index: 20; pointer-events: none;
+}
+.notebook-dialog { width: min(49rem, calc(100vw - 4rem)); left: 1rem; }
+.notebook-sheet {
+  isolation: isolate;
+  height: min(42rem, calc(100svh - 6rem));
+  background: linear-gradient(180deg, #e4cda1 0, #f7e9c8 12px, #fff3d4 42px, #fff3d4 calc(100% - 42px), #efdcaf calc(100% - 12px), #d6b989);
+}
+.notebook-sheet::after {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 3px rgb(104 68 37 / 14%), inset 0 10px 15px -12px #67472f,
+    inset 0 -3px rgb(104 68 37 / 16%), inset 0 -15px 20px -18px #67472f;
+}
+.notebook-tabs { top: auto; bottom: calc(100% - 3px); align-items: end; z-index: 8; }
+.notebook-tabs button {
+  white-space: nowrap;
+  position: relative; border-bottom: 2px solid #98714c;
+  box-shadow: inset 0 2px rgb(255 255 255 / 50%), inset 0 -4px rgb(82 53 34 / 12%), 2px 0 rgb(47 36 29 / 20%);
+  padding-bottom: .8rem;
+  transition: transform .18s ease;
+}
+.notebook-tabs button:hover { transform: translateY(-3px); }
+.notebook-tabs button[aria-selected='true'] { transform: translateY(-2px); }
+.notebook-close { z-index: 8; }
+.notebook-dialog::before {
+  inset: -.55rem -.55rem -.9rem -2.1rem;
+  background: linear-gradient(90deg, #334732, #61744c 12px, #889268 24px, #506341 32px, #5e6e49 38px);
+  border-color: #35432f;
+}
+.notebook-sheet::before {
+  top: -5px; bottom: -9px; left: -1.75rem; width: 1.7rem;
+  border-left: 2px solid #a1a077; border-right: 3px solid #3d4c33;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 37px, #dac69c 37px 40px, #807758 40px 42px, transparent 42px 76px),
+    repeating-linear-gradient(90deg, rgb(225 218 162 / 8%) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, #465a3b, #819064 30%, #677b50 55%, #394d33);
+  box-shadow: inset 3px 0 rgb(222 217 168 / 18%), inset -4px 0 rgb(19 33 22 / 24%);
+  z-index: 6;
+  transform-origin: right center;
+  transform: translateX(calc(var(--binding-flex, 0) * -2px));
+  filter: brightness(calc(1 + var(--binding-flex, 0) * .12));
+}
+[data-theme='pixel'] .notebook-dialog::before {
+  border: 3px solid #3b4935;
+  background: linear-gradient(90deg, #3b4935, #6c7c50 24px, #536744 36px);
+  box-shadow: 3px 4px #243d35, 8px 12px 0 rgb(14 37 43 / 26%);
+}
+[data-theme='pixel'] .notebook-dialog::after { content: none; }
+[data-theme='pixel'] .notebook-sheet {
+  border-width: 3px; border-color: #87633e;
+  background:
+    linear-gradient(90deg, rgb(131 88 44 / 24%), transparent 24px, transparent calc(100% - 15px), rgb(167 116 55 / 14%)),
+    linear-gradient(180deg, #ddbd84 0 3px, #eed39b 3px 7px, #f8e5b4 7px 14px, #fff0c4 34px calc(100% - 34px), #f4dda9 calc(100% - 14px), #e6c38b calc(100% - 7px), #c7985e calc(100% - 3px));
+  box-shadow: inset 2px 0 #fff5d4, inset -3px 0 #e2bc7c,
+    0 3px #edd2a0, 2px 5px #b18a56, 2px 7px #f4dfb3,
+    3px 9px #ba955f, 4px 12px #48553b, 8px 19px 0 rgb(13 39 47 / 30%);
+}
+[data-theme='pixel'] .notebook-sheet::before {
+  border-right: 3px solid #3b4935;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 39px, #ddc799 39px 41px, #a89971 41px 43px, transparent 43px 78px),
+    repeating-linear-gradient(90deg, rgb(218 213 157 / 13%) 0 2px, transparent 2px 5px),
+    linear-gradient(90deg, #3b5137 0 3px, #71845a 3px 8px, #819267 8px 12px, #667a50 12px 20px, #465b3b 20px);
+}
+[data-theme='pixel'] .notebook-tabs { top: auto; bottom: calc(100% - 2px); }
+[data-theme='pixel'] .notebook-tabs button {
+  border: 2px solid #87633e; padding-bottom: .75rem;
+  box-shadow: inset 2px 2px rgb(255 255 255 / 40%), inset -2px -4px rgb(84 60 45 / 16%), 2px 0 #543c2d;
+}
+[data-theme='pixel'] .notebook-tabs button[aria-selected='true'] {
+  box-shadow: inset 2px 2px rgb(255 255 255 / 50%), inset -2px -4px rgb(84 60 45 / 14%), 2px 0 #543c2d;
+}
+
+/* Each strip carries the same live DOM snapshot: lettering follows the paper bend. */
+.notebook-turn-stage {
+  position: absolute;
+  inset: 0; padding: 0; z-index: 12;
+  perspective: 4000px; perspective-origin: 0 50%;
+  overflow: visible;
+  pointer-events: none;
+}
+.notebook-page-strip {
+  position: absolute; top: 0; left: 0; height: 100%;
+  transform-origin: left center; transform-style: preserve-3d;
+  will-change: transform;
+}
+.notebook-page-front, .notebook-page-back {
+  position: absolute; inset: 0; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: #fff0c4;
+}
+.notebook-page-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #e9cb96, #f8e6b8 7%, #f9e9bf 50%, #efd6a1 96%, #d8b17b);
+  box-shadow: inset 0 2px #fff1c9, inset 0 -2px #d1aa73;
+}
+.notebook-page-snapshot {
+  position: absolute; top: 0; overflow: hidden; pointer-events: none;
+  box-shadow: inset 0 3px rgb(104 68 37 / 14%), inset 0 -3px rgb(104 68 37 / 16%);
+}
+.notebook-page-snapshot .notebook-content { scrollbar-width: none; }
+.notebook-page-shade { position: absolute; inset: 0; background: #593e28; pointer-events: none; }
+.notebook-turn-shadow {
+  position: absolute; inset: 0; transform-origin: left center;
+  background: linear-gradient(90deg, rgb(70 46 29 / 70%), rgb(91 61 36 / 35%) 35%, transparent);
+  filter: blur(8px); pointer-events: none;
+}
+.notebook-page-base { left: 0; z-index: 1000; }
+.notebook-binding-occluder { position: absolute; z-index: 1000; pointer-events: none; }
+.notebook-tabs, .notebook-close { z-index: 30; }
+.notebook-turn-shadow { z-index: 1001; }
+.is-page-turning > header,
+.is-page-turning > .notebook-close,
+.is-page-turning > .notebook-content,
+.is-page-turning > .notebook-footer,
+.is-page-turning > .notebook-border-flowers { visibility: hidden; }
+.notebook-page-front, .notebook-page-back, .notebook-page-snapshot {
+  opacity: 1; mix-blend-mode: normal; background-color: #fff0c4;
+}
+@media (max-width: 1000px) {
+  [data-theme='pixel'] .notebook-sheet { padding: 2.3rem 1.4rem 1.4rem; }
+  .experience-top { flex-wrap: wrap; gap: .2rem .7rem; }
+  .company-name { max-width: 100%; }
+  [data-theme='pixel'] .notebook-tabs { left: .5rem; gap: .3rem; }
+  [data-theme='pixel'] .notebook-tabs button { padding-inline: .55rem; font-size: 1.1rem; }
+  .notebook-border-cluster:nth-child(2) { left: 4px; }
+  .notebook-border-cluster:nth-child(3) { right: 4px; }
+  .notebook-border-cluster:nth-child(2) .notebook-lotus:first-child,
+  .notebook-border-cluster:nth-child(3) .notebook-lotus:first-child { width: 18px; height: 18px; }
+  .notebook-border-cluster:nth-child(2) .notebook-lotus:last-child,
+  .notebook-border-cluster:nth-child(3) .notebook-lotus:last-child { width: 12px; height: 12px; margin: 0; }
+}
+@media (max-width: 600px) {
+  .notebook-dialog { width: calc(100vw - 2.5rem); margin-left: 1.6rem; left: 0; }
+  .notebook-dialog::before { left: -1rem; }
+  .notebook-sheet::before { left: -.95rem; width: .9rem; }
+  [data-theme='pixel'] .notebook-tabs { left: .25rem; gap: .2rem; }
+  [data-theme='pixel'] .notebook-tabs button { padding-inline: .45rem; }
+  .notebook-turn-stage { perspective: 2400px; }
+}
+@media (prefers-reduced-motion: reduce) { .notebook-tabs button { transition: none; } }
