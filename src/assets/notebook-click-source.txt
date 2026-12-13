@@ -1,0 +1,7 @@
+Notebook UI click sound requested by Sam:
+Minecraft Click Sound Effect. — G DAWG!
+https://www.youtube.com/watch?v=kqGt0kObqMM
+
+The provided clip was converted to mono PCM WAV and trimmed to the click
+(approximately 0.096–0.166 seconds of the source). Served locally; no YouTube
+embed or third-party request is used during playback.

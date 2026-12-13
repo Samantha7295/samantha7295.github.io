@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "check": "tsc --noEmit",
+    "check": "npm run check:structure && tsc --noEmit",
+    "check:structure": "node scripts/check-source-size.mjs",
+    "check:gestures": "node --experimental-strip-types --test tests/dust-gesture.test.mjs",
     "check:security": "node --test tests/security.test.mjs",
-    "check:page-curve": "node --experimental-strip-types --test tests/page-curve.test.mjs",
     "build": "npm run check && vite build",
     "preview": "vite preview --host 127.0.0.1"
   },

@@ -1,0 +1,5 @@
+Fairy dust #1 - Sound Effect — Sound FX
+https://www.youtube.com/watch?v=FvqM8hq8NuA
+Requested by Sam for deliberate circular/energetic cursor gestures.
+Converted to mono 22.05 kHz PCM WAV; surrounding silence trimmed, peak level adjusted, and short edge fades applied.
+Playback uses a local bundled asset, with no YouTube embed or runtime third-party requests.

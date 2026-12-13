@@ -67,7 +67,7 @@ export function createContactArrow(kind: ContactKind): HTMLCanvasElement {
   return arrow;
 }
 
-/** Redraw at the actual gap width; page-turn snapshots copy the canvas pixels. */
+/** Redraw at the actual gap width. */
 export function fitContactArrows(root: HTMLElement): void {
   root.querySelectorAll<HTMLCanvasElement>('.contact-doodle').forEach(arrow => {
     if (arrow.clientWidth > 0) drawArrow(arrow, Math.max(24, arrow.clientWidth), arrow.clientHeight || 40);

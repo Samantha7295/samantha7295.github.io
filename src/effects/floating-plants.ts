@@ -87,7 +87,11 @@ export function createFloatingPlants() {
       const dy = y - wave.y * innerHeight;
       const distance = Math.hypot(dx, dy);
       const front = distance / unit - age * .48;
-      const strength = Math.sin(front * 65) * Math.exp(-front * front / .008) * Math.exp(-age * .65) * 140;
+      // The travelling crest carries a small outward impulse, followed by gentle rocking.
+      // A purely alternating force cancels out before the floating body can drift.
+      const envelope = Math.exp(-front * front / .008) * Math.exp(-age * .65);
+      const onset = Math.min(1, age / .15);
+      const strength = (105 + Math.sin(front * 65) * 140) * envelope * onset;
       fx += dx / Math.max(1, distance) * strength;
       fy += dy / Math.max(1, distance) * strength;
     }

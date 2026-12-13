@@ -1,0 +1,5 @@
+Pond click sound requested by Sam:
+https://www.youtube.com/watch?v=2BYvWbMFWPs
+Converted to mono 22.05 kHz PCM WAV with surrounding silence trimmed.
+Source amplitude preserved; playback gain is 0.42 (42%, reduced by 30% from the previous level).
+Served locally without an embed or third-party requests during playback.

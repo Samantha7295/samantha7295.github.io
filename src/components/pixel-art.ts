@@ -1,4 +1,4 @@
-/** Small code-native sprites stay sharp and clone cleanly during page turns. */
+/** Small code-native sprites stay sharp at pixel-art sizes. */
 export function pixelArt(kind: 'games' | 'books' | 'flower', variant = 0): SVGSVGElement {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');

@@ -23,7 +23,7 @@ src/
     dock-entry.ts         Dock and accessible notebook cover
     pixel-porch.ts        Overhead pixel planks extending offscreen
     notebook.ts           Journal dialog and keyboard bookmarks
-    notebook-content.ts   Compact experience, hobbies and contact views
+    notebook-content.ts   Experience, hobbies and contact views
     notebook-flourish.ts  Horizontal orange pixel fish illustration
     pixel-art.ts          Pixel company marks, flowers and hobby icons
     bookshelf.ts          Interactive wooden shelf and book selection
@@ -39,12 +39,29 @@ src/
     pixel-field.ts        Cursor glow, golden dust and click effects
     fluid-wake.ts         Cursor velocity and tapered wake
     text-ripple.ts        Smooth text displacement
+  theme/                  Shared pixel palette and rendering helpers
   styles/                 Global, landing, pond, dock and notebook styles
   main.ts                 Application assembly and cleanup
+build/                    Production security policy
+scripts/                  Repository maintenance checks
+tests/                    Security and gesture regression checks
 .github/workflows/        GitHub Pages deployment
 index.html                Document metadata
 vite.config.ts            Static build configuration
 ```
+
+## Coding conventions
+
+Keep authored code and configuration files at or below 500 lines. `npm run check:structure`
+enforces this limit; it also runs during every build and in CI. Generated bundles,
+dependency lockfiles, third-party dependencies and binary artwork are excluded.
+Split by responsibility rather than compressing code to meet the limit. Components
+build UI; effects own animation, audio and their cleanup; data holds profile content;
+styles control presentation. Keep application assembly in `main.ts`.
+
+Use strict TypeScript. Render user-entered text as text, never executable HTML or
+JavaScript. Existing SVG markup is developer-controlled artwork only. Keep secrets
+out of the frontend and repository.
 
 ## Deploy to GitHub Pages
 
@@ -98,20 +115,7 @@ The clean water plate remains the CSS fallback if WebGL is unavailable, with the
 
 ## Dock notebook navigation
 
-Page turns use `components/page-turn.ts` and the arc-length paper path in
-`components/page-curve.ts`. A solid incoming page sits beneath depth-sorted opaque
-strips of the turning page. The strips carry the actual text, scroll position,
-images and canvas artwork. The curl travels from the free edge toward the binding,
-then wraps behind the book, where the incoming paper occludes it. No separate
-left page remains on screen. The underlying live content is hidden during the
-turn, avoiding duplicate text; neither the opening nor the page turn fades.
-Earlier bookmarks reverse the same path. Rapid tab changes queue the latest
-choice; resizing or closing cancels the temporary mesh. Reduced-motion preferences
-switch pages immediately. This is an arc-length curve approximation rather than
-a full material physics solver. Run `npm run check:page-curve` to check the
-attachment, continuity, bounds, and final position behind the book.
-
-The notebook on the painted dock is the only navigation entry point. Its cover reads “sam’s notebook” and lists experience, hobbies and contact. Clicking opens cream paper pages with an olive cloth spine and three paper bookmarks. The journal uses native modal focus handling, Escape to close, keyboard arrows between bookmarks, and a fixed page frame across sections. The reading area scrolls inside the page on smaller screens; a koi illustration stays anchored in the lower margin. Gentle page turns respect reduced-motion preferences. The selected section is remembered while the notebook remains mounted. The lily pads have no labels or click targets; their artwork, motion and water interaction remain independent of navigation.
+The notebook on the painted dock is the only navigation entry point. Its cover reads “sam’s notebook” and lists experience, hobbies and contact. Clicking opens cream paper pages with an olive cloth spine and three paper bookmarks. The journal uses native modal focus handling, Escape to close, keyboard arrows between bookmarks, and a fixed page frame across sections. Tabs switch immediately with a brief stepped pixel movement (disabled for reduced motion). Notebook, bookmark, close-button and bookshelf clicks play the locally bundled Minecraft click requested by Sam; `src/effects/notebook-audio.ts` unlocks audio only after user interaction. The experience list adapts to fit without scrolling; longer hobby and contact content can scroll on smaller screens. A koi illustration stays anchored in the lower margin. The selected section is remembered while the notebook remains mounted. The lily pads have no labels or click targets; their artwork, motion and water interaction remain independent of navigation.
 
 Profile content is in `src/data/profile.ts`; bookshelf titles and authors are in `src/data/books.ts`. Each book can include an optional personal note. The hobby page links to 24 and Wordle, and selecting a book spine shows its full title and author. Pixel company marks are small stylized interpretations, rather than official logo files. The pixel porch uses `src/components/pixel-porch.ts` for a broad plank surface; the painted-mode transparent dock is `src/assets/notebook-dock.png`; its exact prompt is alongside it in `notebook-dock-prompt.txt`. The book and lettering are HTML/CSS, keeping the controls and content sharp and accessible. All assets work with static GitHub Pages hosting.
 
@@ -126,3 +130,7 @@ The pixel theme is the default preview. The painted-view comparison control has 
 `src/theme/pixel-theme.ts` downsamples and palette-maps the existing artwork once at load time. Water, ripples and dust render on a three-CSS-pixel canvas grid, with plants using 20% smaller pixels; texture interpolation and sprite smoothing are disabled. Plant palettes exclude water blues. Pixel-mode fairy dust uses square twinkles, click ripples use stepped rings, and text displacement snaps to whole pixels. The notebook uses layered paper edges, a stitched spine, warm paper colours, pixel typography and a small koi illustration.
 
 The locally bundled VT323 typeface is in `src/assets/fonts/VT323-Regular.ttf`; its SIL Open Font License is saved alongside it as `OFL-VT323.txt`. No runtime Google Fonts request is needed. Pixel-theme styling is isolated in `src/styles/pixel-theme.css`.
+
+Cursor fairy audio is handled by `src/effects/dust-audio.ts`, with a pure detector in `dust-gesture.ts`. Two same-direction circles within 4.8 seconds, or repeated fast sweeping/shaking, play the locally bundled fairy-dust clip. Ordinary travel and tiny jitter do not trigger it. Playback requires an initial click/key activation, continues replaying while circular or aggressive movement persists, and never overlaps itself. Pausing resets the gesture. Run `npm run check:gestures` for gesture and false-positive checks.
+
+Water clicks play the locally bundled `pond-ripple.wav` at 42% source gain through `src/effects/pond-audio.ts`. Notebook controls and the porch are excluded; rapid clicks crossfade to avoid a loud stack of splashes.

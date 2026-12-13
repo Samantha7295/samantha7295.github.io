@@ -1,7 +1,12 @@
 /* Paper depth and a full-height cloth binding, kept separate from page content. */
 .experience-dates { word-spacing: -.16em; }
-.experience-list li { padding-block: .95rem; }
-[data-theme='pixel'] .experience-list li { padding-block: .9rem; }
+.experience-list li { padding-block: calc(.95rem * var(--experience-spacing, 1)); }
+[data-theme='pixel'] .experience-list li { padding-block: calc(.9rem * var(--experience-spacing, 1)); }
+.notebook-content[data-page='experience'] { overflow: clip; }
+.experience-list li:first-child { padding-top: 0; }
+.experience-list li:last-child { padding-bottom: 0; }
+[data-theme='pixel'] .experience-list li:first-child { padding-top: 0; }
+[data-theme='pixel'] .experience-list li:last-child { padding-bottom: 0; }
 .notebook-cursor-dust {
   position: fixed; inset: 0; width: 100vw; height: 100vh;
   z-index: 20; pointer-events: none;
@@ -28,7 +33,13 @@
 }
 .notebook-tabs button:hover { transform: translateY(-3px); }
 .notebook-tabs button[aria-selected='true'] { transform: translateY(-2px); }
-.notebook-close { z-index: 8; }
+.notebook-close {
+  z-index: 8;
+  top: 1rem; right: 1rem;
+  box-sizing: border-box; aspect-ratio: 1;
+  border-radius: 0;
+  display: grid; place-items: center;
+}
 .notebook-dialog::before {
   inset: -.55rem -.55rem -.9rem -2.1rem;
   background: linear-gradient(90deg, #334732, #61744c 12px, #889268 24px, #506341 32px, #5e6e49 38px);
@@ -44,8 +55,6 @@
   box-shadow: inset 3px 0 rgb(222 217 168 / 18%), inset -4px 0 rgb(19 33 22 / 24%);
   z-index: 6;
   transform-origin: right center;
-  transform: translateX(calc(var(--binding-flex, 0) * -2px));
-  filter: brightness(calc(1 + var(--binding-flex, 0) * .12));
 }
 [data-theme='pixel'] .notebook-dialog::before {
   border: 3px solid #3b4935;
@@ -78,54 +87,7 @@
   box-shadow: inset 2px 2px rgb(255 255 255 / 50%), inset -2px -4px rgb(84 60 45 / 14%), 2px 0 #543c2d;
 }
 
-/* Each strip carries the same live DOM snapshot: lettering follows the paper bend. */
-.notebook-turn-stage {
-  position: absolute;
-  inset: 0; padding: 0; z-index: 12;
-  perspective: 4000px; perspective-origin: 0 50%;
-  overflow: visible;
-  pointer-events: none;
-}
-.notebook-page-strip {
-  position: absolute; top: 0; left: 0; height: 100%;
-  transform-origin: left center; transform-style: preserve-3d;
-  will-change: transform;
-}
-.notebook-page-front, .notebook-page-back {
-  position: absolute; inset: 0; overflow: hidden;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  background: #fff0c4;
-}
-.notebook-page-back {
-  transform: rotateY(180deg);
-  background: linear-gradient(180deg, #e9cb96, #f8e6b8 7%, #f9e9bf 50%, #efd6a1 96%, #d8b17b);
-  box-shadow: inset 0 2px #fff1c9, inset 0 -2px #d1aa73;
-}
-.notebook-page-snapshot {
-  position: absolute; top: 0; overflow: hidden; pointer-events: none;
-  box-shadow: inset 0 3px rgb(104 68 37 / 14%), inset 0 -3px rgb(104 68 37 / 16%);
-}
-.notebook-page-snapshot .notebook-content { scrollbar-width: none; }
-.notebook-page-shade { position: absolute; inset: 0; background: #593e28; pointer-events: none; }
-.notebook-turn-shadow {
-  position: absolute; inset: 0; transform-origin: left center;
-  background: linear-gradient(90deg, rgb(70 46 29 / 70%), rgb(91 61 36 / 35%) 35%, transparent);
-  filter: blur(8px); pointer-events: none;
-}
-.notebook-page-base { left: 0; z-index: 1000; }
-.notebook-binding-occluder { position: absolute; z-index: 1000; pointer-events: none; }
 .notebook-tabs, .notebook-close { z-index: 30; }
-.is-page-turning > .notebook-tabs { opacity: 0; }
-.notebook-turn-bookmarks { pointer-events: none; }
-.notebook-turn-shadow { z-index: 1001; }
-.is-page-turning > header,
-.is-page-turning > .notebook-close,
-.is-page-turning > .notebook-content,
-.is-page-turning > .notebook-footer,
-.is-page-turning > .notebook-border-flowers { visibility: hidden; }
-.notebook-page-front, .notebook-page-back, .notebook-page-snapshot {
-  opacity: 1; mix-blend-mode: normal; background-color: #fff0c4;
-}
 @media (max-width: 1000px) {
   [data-theme='pixel'] .notebook-sheet { padding: 2.3rem 1.4rem 1.4rem; }
   .experience-top { flex-wrap: wrap; gap: .2rem .7rem; }
@@ -140,11 +102,11 @@
   .notebook-border-cluster:nth-child(3) .notebook-lotus:last-child { width: 12px; height: 12px; margin: 0; }
 }
 @media (max-width: 600px) {
+  .notebook-close { top: .5rem; right: .5rem; }
   .notebook-dialog { width: calc(100vw - 2.5rem); margin-left: 1.6rem; left: 0; }
   .notebook-dialog::before { left: -1rem; }
   .notebook-sheet::before { left: -.95rem; width: .9rem; }
   [data-theme='pixel'] .notebook-tabs { left: .25rem; gap: .2rem; }
   [data-theme='pixel'] .notebook-tabs button { padding-inline: .45rem; }
-  .notebook-turn-stage { perspective: 2400px; }
 }
 @media (prefers-reduced-motion: reduce) { .notebook-tabs button { transition: none; } }
